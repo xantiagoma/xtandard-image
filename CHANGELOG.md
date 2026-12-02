@@ -4,6 +4,18 @@ Each entry covers the server, its Docker images (`slim`, `full`, `gpl` on GHCR) 
 
 ## Unreleased
 
+## v0.1.3 (2026-12-02)
+
+A security release: OpenTelemetry Go v1.47.0 fixes the two advisories `govulncheck` has reported since 2026-11-24. No configuration, URL option or client API changes.
+
+### Security
+
+- **OpenTelemetry Go v1.47.0** (was v1.46.0): `go.opentelemetry.io/otel` (GO-2026-6975) and `otel/sdk`, `otel/sdk/log`, `otel/trace` (GO-2026-6974). The contrib modules (`autoexport`, `otelhttp`) move to v0.72.0, and `go mod tidy` raises grpc to v1.84.0 and the matching genproto and `x/oauth2` versions ([#179](https://github.com/xantiagoma/xtandard-image/pull/179)). `govulncheck ./...` reports no vulnerabilities.
+
+### Changed
+
+- Every example and deploy file pins `0.1.3`.
+
 ## v0.1.2 (2026-11-21)
 
 A security and maintenance release: fixes for three bugs found by the nightly fuzzer, the Go 1.27.4 toolchain and dependency updates for every advisory `govulncheck` reports, and base images that no longer depend on the removed ONNX Runtime GitHub repository. No configuration, URL option or client API changes.
